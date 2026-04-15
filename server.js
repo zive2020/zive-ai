@@ -12,7 +12,7 @@ app.use(cors())
 app.use(express.json({limit:'50mb'}))
 app.use(express.static(path.join(__dirname)))
 
-const API_KEY = 'sk-Obhv5liE2DOD4TQECdgJVd5H2mGwHuTErtWNZ2VnUkmBsFF3'
+const API_KEY = process.env.API_KEY;
 const API_URL = 'https://gpt-agent.cc/v1/chat/completions'
 
 const upload = multer({dest:os.tmpdir()})
@@ -72,5 +72,5 @@ app.post('/api/chat', upload.array('files'), async (req,res)=>{
 
 app.listen(3000,()=>{
   console.log('✅ 启动成功：http://localhost:3000')
-  console.log('✅ 支持：图片 + 多文件 + ZIP 自动解析')
+  console.log('✅ 支持：图片 + 多文件 + ZIP 自动解析')更新API_KEY为环境变量
 })
